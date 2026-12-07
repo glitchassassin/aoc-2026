@@ -13,11 +13,14 @@ def yellow(text: str) -> str:
 def green(text: str) -> str:
     return COLOR_GREEN + text + COLOR_RESET
 
-def report(day, part_1_example, part_1_solution, part_2_example=None, part_2_solution=None):
+def report(day, part_1_example=None, part_1_solution=None, part_2_example=None, part_2_solution=None):
     print(cyan(f"-=<( {day} )>=-\n"))
-    print(green("Part 1"))
-    print(yellow("  Example:"), part_1_example)
-    print(yellow("  Solution:"), part_1_solution)
+    if part_1_example is not None or part_1_solution is not None:
+        print(green("Part 1"))
+    if part_1_example is not None:
+        print(yellow("  Example:"), part_1_example)
+    if part_1_solution is not None:
+        print(yellow("  Solution:"), part_1_solution)
     if part_2_example is not None or part_2_solution is not None:
         print(green("\nPart 2"))
     if part_2_example is not None:
