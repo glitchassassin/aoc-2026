@@ -6,7 +6,7 @@ from .rotation_maps import ROTATED_FIVE_SQUARE_MAPS, ROTATED_ONE_NINETY_SIX_SQUA
 
 PUZZLE_INPUT = format_map("\n".join(load_file("day-3/puzzle-input.txt")))
 
-def check_square(map: list[list[str]], pos: tuple[int, int], dimensions: int, rotation=0) -> bool:
+def check_square(map: list[list[str]], pos: tuple[int, int], dimensions: int, rotation: int=0) -> bool:
     if dimensions < 1 or pos[0] + dimensions >= len(map) or pos[1] + dimensions >= len(map) or rotation > dimensions: 
         return False
     return (

@@ -1,7 +1,5 @@
 from textwrap import dedent
 
-from lib.files import load_file
-
 def format_map(raw_map: str) -> list[list[str]]:
     return [list(line) for line in dedent(raw_map).strip().splitlines()]
 

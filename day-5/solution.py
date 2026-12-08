@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from functools import reduce
-from itertools import chain, combinations, combinations_with_replacement, product
+from itertools import chain, product
 import re
 from typing import Iterable, Protocol
 from lib.files import load_file
@@ -78,7 +78,7 @@ assert Backspace().apply("26") == "2"
 assert Backspace().apply("2") == "0"
 
 def load_operations(definitions: str) -> list[Operation]:
-    operations = []
+    operations: list[Operation] = []
     for definition in re.findall(r"\[(.*?)\]", definitions):
         if value := re.fullmatch(r"(\d)", definition):
             operations.append(Append(value.group(1)))
@@ -108,7 +108,7 @@ def part_1_solution(input: str) -> int:
 
     assert any(isinstance(c[0], Append) and isinstance(c[1], Octal) and isinstance(c[2], Divide) for c in product(operations, repeat=3))
 
-    outputs = set()
+    outputs: set[int] = set()
     for seq in chain(*[product(operations, repeat=i) for i in range(1, 4)]):
         output = int(apply_chain(seq))
         if output not in outputs:
@@ -118,7 +118,7 @@ def part_1_solution(input: str) -> int:
 
 def part_2_solution(input: str) -> int:
     operations = load_operations(input)
-    outputs = set()
+    outputs: set[int] = set()
 
     frontier = [[o] for o in operations]
 

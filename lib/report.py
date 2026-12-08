@@ -1,3 +1,6 @@
+from typing import Optional
+
+
 COLOR_RED = "\033[31m"
 COLOR_GREEN = "\033[32m\033[1m"
 COLOR_YELLOW = "\033[33m\033[1m"
@@ -13,7 +16,7 @@ def yellow(text: str) -> str:
 def green(text: str) -> str:
     return COLOR_GREEN + text + COLOR_RESET
 
-def report(day, part_1_example=None, part_1_solution=None, part_2_example=None, part_2_solution=None):
+def report(day: str, part_1_example: Optional[str|int]=None, part_1_solution: Optional[str|int]=None, part_2_example: Optional[str|int]=None, part_2_solution: Optional[str|int]=None):
     print(cyan(f"-=<( {day} )>=-\n"))
     if part_1_example is not None or part_1_solution is not None:
         print(green("Part 1"))
